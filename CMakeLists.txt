@@ -42,10 +42,13 @@ set(DOBBY_BUILD_EXAMPLE         OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_SHARED_LIBRARY  OFF CACHE BOOL "" FORCE)
 set(DOBBY_GENERATE_SHARED       OFF CACHE BOOL "" FORCE)
 set(DOBBY_DEBUG                 OFF CACHE BOOL "" FORCE)
+
+# Pin to a commit that compiles closure_bridge_arm64 on NDK 26.
+# Upstream master ships Apple-syntax @PAGE/@PAGEOFF in closure_bridge_arm64.asm
+# which clang rejects on aarch64-none-linux-android. 0932d69 builds clean.
 FetchContent_Declare(dobby
     GIT_REPOSITORY https://github.com/jmpews/Dobby.git
-    GIT_TAG        master
-    GIT_SHALLOW    TRUE
+    GIT_TAG        0932d69
 )
 FetchContent_MakeAvailable(dobby)
 
