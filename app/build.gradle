@@ -23,15 +23,21 @@ android {
                 def imgui = project.findProperty('imguiSrc') ?: ''
                 def dobby  = project.findProperty('dobbySrc') ?: ''
 
-                def args = [
+                // Explicit List<String> so toArray(String[]) cannot hit
+                // ArrayStoreException under Gradle 8.x / Groovy 4.
+                List<String> cmakeArgs = [
                     "-DANDROID_STL=c++_shared",
                     "-DANDROID_PLATFORM=android-26",
                     "-DFETCHCONTENT_QUIET=OFF"
                 ]
-                if (imgui) args << "-DIMGUI_DIR=${imgui}"
-                if (dobby)  args << "-DFETCHCONTENT_SOURCE_DIR_DOBBY=${dobby}"
+                if (imgui) {
+                    cmakeArgs.add("-DIMGUI_DIR=${imgui}".toString())
+                }
+                if (dobby) {
+                    cmakeArgs.add("-DFETCHCONTENT_SOURCE_DIR_DOBBY=${dobby}".toString())
+                }
 
-                arguments args.toArray(new String[0])
+                arguments cmakeArgs.toArray(new String[0])
             }
         }
     }
